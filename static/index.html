@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relabel-to-Front for Transportation Networks</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://unpkg.com/cytoscape/dist/cytoscape.min.js"></script>
+</head>
+<body>
+  <div class="page">
+    <section class="hero card">
+      <p class="eyebrow">Logistics Flow Optimization</p>
+      <h1>Relabel-to-Front for Transportation Networks</h1>
+      <p class="hero-copy">
+        Central warehouse, distribution centers, and retail store. The interface shows
+        final flow, node heights, node excess, and the operation log. For small datasets,
+        it also plays a real step-by-step state animation.
+      </p>
+    </section>
+
+    <section class="controls card">
+      <div class="row gap-lg">
+        <input type="file" id="fileInput" />
+        <button id="runButton">Run transport analysis</button>
+
+        <label class="inline-toggle">
+          <input type="checkbox" id="positiveFlowOnly" />
+          Show only roads with positive flow
+        </label>
+      </div>
+
+      <p class="hint">
+        Dataset format:
+        <code>n m</code>, then source, sink, then <code>u v capacity</code> on each line.
+      </p>
+      <p class="status" id="status">Ready.</p>
+    </section>
+
+    <section class="summary-grid">
+      <div class="stat card">
+        <span>Maximum daily delivery</span>
+        <strong id="maxFlow">—</strong>
+        <small>trucks/day</small>
+      </div>
+
+      <div class="stat card">
+        <span>Runtime</span>
+        <strong id="runtime">—</strong>
+        <small>algorithm only</small>
+      </div>
+
+      <div class="stat card">
+        <span>Warehouses / centers / stores</span>
+        <strong id="nodeMix">—</strong>
+        <small>transport roles</small>
+      </div>
+
+      <div class="stat card">
+        <span>Roads considered</span>
+        <strong id="edges">—</strong>
+        <small id="rawEdgesLine">—</small>
+      </div>
+    </section>
+
+    <section class="top-grid">
+      <div class="details-panel card">
+        <div class="panel-header">
+          <h2>Algorithm summary</h2>
+          <span class="pill" id="algorithmName">Relabel-to-Front</span>
+        </div>
+
+        <dl>
+          <div><dt>Source</dt><dd id="sourceName">—</dd></div>
+          <div><dt>Sink</dt><dd id="sinkName">—</dd></div>
+          <div><dt>Pushes</dt><dd id="pushes">—</dd></div>
+          <div><dt>Relabels</dt><dd id="relabels">—</dd></div>
+          <div><dt>Moves to front</dt><dd id="movesToFront">—</dd></div>
+          <div><dt>Final active order</dt><dd id="activeOrder">—</dd></div>
+        </dl>
+      </div>
+
+      <div class="node-state-panel card">
+        <div class="panel-header">
+          <h2>Final node states</h2>
+          <span class="pill">height / excess</span>
+        </div>
+        <div class="node-state-list" id="nodeStateList"></div>
+      </div>
+    </section>
+
+    <section class="graph-card card">
+      <div class="graph-header">
+        <div>
+          <h2>Network graph</h2>
+          <p>
+            Small datasets can be animated step by step with real node heights, excess,
+            active-list order, and edge flow updates.
+          </p>
+        </div>
+        <span class="pill" id="animationBadge">Animation idle</span>
+      </div>
+
+      <div id="cy"></div>
+
+      <div class="animation-bar">
+        <button id="prevStep">Prev</button>
+        <button id="playPause">Play</button>
+        <button id="nextStep">Next</button>
+
+        <label class="inline-toggle">
+          Speed
+          <input type="range" id="speedControl" min="100" max="1200" value="500" step="50" />
+        </label>
+
+        <span class="animation-meta" id="stepInfo">Step — / —</span>
+      </div>
+
+      <div class="animation-status" id="currentOperation">No animation loaded.</div>
+      <div class="animation-status muted" id="stepMeta">No steps loaded.</div>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="steps-panel card">
+        <div class="panel-header">
+          <h2>Operation log</h2>
+          <span class="pill" id="stepMetaPill">text steps</span>
+        </div>
+        <ol class="step-list" id="stepList"></ol>
+      </div>
+
+      <div class="legend-panel card">
+        <div class="panel-header">
+          <h2>Legend</h2>
+          <span class="pill">transport view</span>
+        </div>
+        <ul>
+          <li><strong>Central Warehouse</strong>: source node.</li>
+          <li><strong>Distribution Center</strong>: intermediate node.</li>
+          <li><strong>Retail Store</strong>: sink node.</li>
+          <li><strong>h</strong>: current node height.</li>
+          <li><strong>e</strong>: current excess flow.</li>
+          <li><strong>flow / capacity</strong>: trucks/day on a road.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
