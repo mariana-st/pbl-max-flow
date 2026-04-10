@@ -1,10 +1,3 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-# pbl-max-flow
-jj
-=======
-=======
->>>>>>> 3d8890f9558e782c23f0cb365770454e2333132e
 # Relabel-to-Front Max Flow Visualizer
 
 This project uses:
@@ -77,7 +70,4 @@ Open the local address shown by Flask in your browser.
 ## Report-ready technical description
 The Relabel-to-Front algorithm is a push-relabel maximum flow method. It starts from a preflow, assigns heights to vertices, pushes excess flow along admissible edges, and relabels vertices when no admissible edge exists. The algorithm continues until every intermediate vertex has zero excess. The value of the maximum flow is then the total flow sent out of the source.
 
-<<<<<<< HEAD
->>>>>>> 93d3e84a38ddf27742c26678388d9248be51ffad
-=======
->>>>>>> 3d8890f9558e782c23f0cb365770454e2333132e
+
